@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest==9.2.0
+pytrec_eval-terrier
+httpx2==2.18.1
+matplotlib==3.11.2

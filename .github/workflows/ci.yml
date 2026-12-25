@@ -1,0 +1,24 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+  image:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t adaptiverag .
+      - name: health check
+        run: |
+          docker run -d --name s -p 7860:7860 -e API_KEY=ci-only-key-0123456789 adaptiverag
+          for i in $(seq 30); do curl -fs localhost:7860/health && exit 0; sleep 2; done
+          docker logs s; exit 1

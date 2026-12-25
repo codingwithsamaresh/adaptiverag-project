@@ -1,0 +1,10 @@
+data/
+models/
+artifacts/index/
+artifacts/cache/
+artifacts/*.sqlite
+__pycache__/
+.pytest_cache/
+var/
+.env
+.git
