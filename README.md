@@ -4,7 +4,7 @@ sdk: docker
 app_port: 7860
 ---
 # AdaptiveRAG: an MCP search server that learns how hard to search
-
+**[Live demo](https://adaptiverag-project-5w8mr29mckrjjzwpx7pcux.streamlit.app/)** (may need a minute to wake)
 ## Headline result (NFCorpus test, 323 held-out queries, λ = 0.02 per second)
 
 | method | NDCG@10 | mean latency |
